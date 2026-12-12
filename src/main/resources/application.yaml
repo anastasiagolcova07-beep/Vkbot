@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: demo
+vk:
+  group-id: 244066068
+  group-token: ${VK_GROUP_TOKEN}
+  confirmation-code: ${VK_CONFIRMATION_CODE}
+  callback-secret: ${VK_CALLBACK_SECRET}
