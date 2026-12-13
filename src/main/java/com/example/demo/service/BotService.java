@@ -21,7 +21,7 @@ public class BotService {
         this.api = api;
     }
 
-        public int currentWeek() {
+    public int currentWeek() {
         LocalDate now = LocalDate.now(zone);
         int year;
         if (now.getMonthValue() >= 9) {
@@ -41,9 +41,8 @@ public class BotService {
             return 2;
         }
     }
-
-
-        public String getDay(String group, int day, int week) {
+    
+    public String getDay(String group, int day, int week) {
         Map<Integer, DaySchedule> map = api.getWeek(group, week);
         DaySchedule schedule = map.get(day);
 
@@ -76,7 +75,6 @@ public class BotService {
         }
         return res.toString().trim();
     }
-
 
     public String getTomorrow(String group) {
         LocalDate today = LocalDate.now(zone);
