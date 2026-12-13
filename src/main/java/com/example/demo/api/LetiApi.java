@@ -18,6 +18,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Класс для загрузки расписания с сервера ЛЭТИ.
+ */
 @Component
 public class LetiApi {
 
@@ -36,6 +39,9 @@ public class LetiApi {
         this.mapper = new ObjectMapper();
     }
 
+    /**
+     * Загружает расписание группы на выбранную неделю (1 — нечётная, 2 — чётная).
+     */
     public Map<Integer, DaySchedule> getWeek(String group, int week) {
         try {
             String code = URLEncoder.encode(group.trim(), StandardCharsets.UTF_8);
@@ -78,7 +84,7 @@ public class LetiApi {
             JsonNode items = day.path("lessons");
             if (items.isArray()) {
                 for (JsonNode item : items) {
-                    String lessonWeek = item.path("week").asText("");
+                    String lessonWeek = item.path("week").asString("");
                     if (lessonWeek.isEmpty() || lessonWeek.equals(targetWeek)) {
                         list.add(parseLesson(item));
                     }
@@ -90,12 +96,12 @@ public class LetiApi {
     }
 
     private Lesson parseLesson(JsonNode item) {
-        String name = item.path("name").asText("Без названия");
-        String type = item.path("subjectType").asText("Занятие");
-        String start = item.path("start_time").asText("00:00");
-        String end = item.path("end_time").asText("00:00");
-        String teacher = item.path("teacher").asText("");
-        String room = item.path("room").asText("");
+        String name = item.path("name").asString("Без названия");
+        String type = item.path("subjectType").asString("Занятие");
+        String start = item.path("start_time").asString("00:00");
+        String end = item.path("end_time").asString("00:00");
+        String teacher = item.path("teacher").asString("");
+        String room = item.path("room").asString("");
 
         return new Lesson(name, type, start, end, teacher, room);
     }
