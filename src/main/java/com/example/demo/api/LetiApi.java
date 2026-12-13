@@ -21,7 +21,7 @@ import java.util.Map;
 @Component
 public class LetiApi {
 
-    private final String apiUrl = "https://etu.ru";
+    private final String apiUrl = "https://digital.etu.ru/api/mobile/schedule?groupNumber=";
     private final String[] days = {
             "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"
     };
