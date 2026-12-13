@@ -18,9 +18,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Класс для загрузки расписания с сервера ЛЭТИ.
- */
 @Component
 public class LetiApi {
 
@@ -39,9 +36,6 @@ public class LetiApi {
         this.mapper = new ObjectMapper();
     }
 
-    /**
-     * Загружает расписание группы на выбранную неделю (1 — нечётная, 2 — чётная).
-     */
     public Map<Integer, DaySchedule> getWeek(String group, int week) {
         try {
             String code = URLEncoder.encode(group.trim(), StandardCharsets.UTF_8);
