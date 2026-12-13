@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.example.demo.handler.BotHandler;
 import com.vk.api.sdk.client.VkApiClient;
 import com.vk.api.sdk.client.actors.GroupActor;
 import com.vk.api.sdk.exceptions.ApiException;
@@ -22,16 +23,19 @@ public class VkCallbackController {
     private final GroupActor group;
     private final String confirmationCode;
     private final String callbackSecret;
+    private final BotHandler handler;
 
     public VkCallbackController(
             @Value("${vk.group-id}") Long groupId,
             @Value("${vk.group-token}") String groupToken,
             @Value("${vk.confirmation-code}") String confirmationCode,
-            @Value("${vk.callback-secret}") String callbackSecret) {
+            @Value("${vk.callback-secret}") String callbackSecret,
+            BotHandler handler) {
         this.vk = new VkApiClient(new HttpTransportClient());
         this.group = new GroupActor(groupId, groupToken);
         this.confirmationCode = confirmationCode;
         this.callbackSecret = callbackSecret;
+        this.handler = handler;
     }
 
     @PostMapping("/vk/callback")
@@ -52,9 +56,7 @@ public class VkCallbackController {
             long fromId = ((Number) message.get("from_id")).longValue();
             String text = (String) message.get("text");
             if (fromId > 0) {
-                String answer = "/start".equalsIgnoreCase(text)
-                        ? "Привет! Напишите команду или вопрос."
-                        : "Вы написали: " + text;
+                String answer = handler.handle(text);
                 vk.messages().sendDeprecated(group)
                         .peerId(peerId)
                         .randomId(ThreadLocalRandom.current().nextInt())
